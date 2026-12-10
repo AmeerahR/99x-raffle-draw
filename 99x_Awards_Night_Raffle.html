@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>99x Awards Night Raffle</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Segoe UI, Arial, sans-serif;
+            background: radial-gradient(circle at top, #123a63, #04142b 60%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden
+        }
+
+        .header {
+            position: relative;
+            text-align: center;
+            padding: 24px
+        }
+
+        .logo {
+            display: block;
+            height: 72px;
+            max-width: 60%;
+            margin: 0 auto 8px
+        }
+
+        .sub {
+            opacity: .8
+        }
+
+        .layout {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 0 20px 20px
+        }
+
+        .stage {
+            flex: 0 1 auto;
+            min-width: 0;
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            padding: 20px
+        }
+
+        .prize {
+            font-size: clamp(24px, 5vw, 42px);
+            color: #55d6ff;
+            text-transform: uppercase;
+            letter-spacing: 3px
+        }
+
+        .prize.grand {
+            color: #ffd700;
+            text-shadow: 0 0 18px rgba(255, 215, 0, .55)
+        }
+
+        .winner {
+            font-size: clamp(40px, 8vw, 92px);
+            font-weight: 900;
+            min-height: 120px;
+            margin: 40px 0;
+            overflow-wrap: anywhere;
+            text-shadow: 0 0 20px rgba(85, 214, 255, .6)
+        }
+
+        .btn {
+            font-size: clamp(20px, 4vw, 30px);
+            max-width: 100%;
+            padding: 18px 24px;
+            border-radius: 16px;
+            border: none;
+            background: linear-gradient(90deg, #55d6ff, #8af0ff);
+            cursor: pointer;
+            font-weight: 800
+        }
+
+        .panel {
+            box-sizing: border-box;
+            width: 260px;
+            max-width: 100%;
+            margin-top: 20px;
+            background: rgba(255, 255, 255, .08);
+            padding: 18px;
+            border-radius: 16px
+        }
+
+        .banner {
+            display: none;
+            margin: 0 auto;
+            max-width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            background: conic-gradient(#ffd700 25%, #d40000 0 50%, #ffd700 0 75%, #d40000 0) 0 0 / 24px 24px;
+            animation: checker-flash .8s steps(1, end) infinite
+        }
+
+        .banner.show {
+            display: block;
+            width: fit-content
+        }
+
+        .banner-inner {
+            padding: 16px 32px;
+            background: #04142b;
+            font-size: clamp(20px, 4vw, 36px);
+            font-weight: 800;
+            color: #ffd700;
+            text-shadow: 0 0 14px rgba(255, 215, 0, .5)
+        }
+
+        @keyframes checker-flash {
+
+            0%,
+            49.99% {
+                background-position: 0 0
+            }
+
+            50%,
+            100% {
+                background-position: 12px 0
+            }
+        }
+
+        .panel h3 {
+            margin-top: 0;
+            text-align: center
+        }
+
+        .employees-panel {
+            width: 200px
+        }
+
+        .employees-panel ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            max-height: 45vh;
+            overflow-y: auto
+        }
+
+        .employees-panel li {
+            padding: 4px 0;
+            overflow-wrap: anywhere
+        }
+
+        .employees-panel .drawn span {
+            text-decoration: line-through;
+            opacity: .65
+        }
+
+        @media (min-width: 1400px) {
+            .winners-panel {
+                position: absolute;
+                top: 0;
+                right: 20px;
+                width: 260px
+            }
+
+            .employees-panel {
+                position: absolute;
+                top: 0;
+                left: 20px
+            }
+        }
+
+        .spotlights {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none
+        }
+
+        .spotlight {
+            position: absolute;
+            top: -200px;
+            left: calc(50% - 180px);
+            width: 250px;
+            height: 700px;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0));
+            transform: translateX(-50%) rotate(20deg)
+        }
+
+        .spotlight2 {
+            left: calc(50% + 180px);
+            transform: translateX(-50%) rotate(-20deg)
+        }
+
+        .balloon {
+            position: fixed;
+            border-radius: 50%;
+            width: 35px;
+            height: 45px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="spotlights" aria-hidden="true">
+        <div class="spotlight"></div>
+        <div class="spotlight spotlight2"></div>
+    </div>
+    <div class="header">
+        <img class="logo" src="99x-logo-white.svg" alt="99x">
+        <div class="sub">Malaysian Team Year-End Celebration Raffle Draw</div>
+    </div>
+    <div class="layout">
+        <div class="stage">
+            <div id="prize" class="prize">3rd Prize</div>
+            <div id="winner" class="winner">?</div><button id="draw" class="btn">🎉 DRAW WINNER</button>
+            <div id="banner" class="banner">
+                <div class="banner-inner">🎊 Congratulations to all winners! 🎊</div>
+            </div>
+        </div>
+        <div class="panel winners-panel">
+            <h3>🏆 Winners 🏆</h3>
+            <p>👑 <span id="p1">-</span></p>
+            <p>🥈 <span id="p2">-</span></p>
+            <p>🥉 <span id="p3">-</span></p>
+        </div>
+        <div class="panel employees-panel">
+            <h3>Employees</h3>
+            <ul id="employees"></ul>
+        </div>
+    </div>
+    <script src="drumroll.js"></script>
+    <script>
+        let names = ['Adri', 'Ameerah', 'Arshad', 'Allen', 'CC', 'Jahzan', 'Meng', 'Yeo'];
+        let stage = 0, mode = 'draw'; const titles = ['3rd Prize', '2nd Prize', 'Grand Prize'];
+        const employeeItems = names.map(name => {
+            const item = document.createElement('li'), label = document.createElement('span');
+            label.textContent = name;
+            item.appendChild(label);
+            document.getElementById('employees').appendChild(item);
+            return item;
+        });
+        function burst() { for (let i = 0; i < 400; i++) { let d = document.createElement('div'); d.style.cssText = 'position:fixed;width:12px;height:12px;left:50%;top:45%;background:hsl(' + Math.random() * 360 + ',100%,55%);z-index:9999'; document.body.appendChild(d); let x = (Math.random() - 0.5) * 1200, y = (Math.random() - 0.5) * 900; d.animate([{ transform: 'translate(0,0)' }, { transform: 'translate(' + x + 'px,' + y + 'px)' }], { duration: 1800 }); setTimeout(() => d.remove(), 1800) } }
+        function balloons() { for (let i = 0; i < 80; i++) { let b = document.createElement('div'); b.className = 'balloon'; b.style.background = 'hsl(' + Math.random() * 360 + ',85%,60%)'; b.style.left = Math.random() * 100 + 'vw'; b.style.bottom = '-80px'; document.body.appendChild(b); b.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-120vh)' }], { duration: 7000 + Math.random() * 3000 }); setTimeout(() => b.remove(), 10000) } }
+        const drumAudio = new Audio(DRUM_SRC); drumAudio.preload = 'auto';
+        function drum(onEnd) {
+            drumAudio.currentTime = 0;
+            drumAudio.volume = 0.5;
+            let failed = false;
+            const onFailure = error => {
+                if (failed) return;
+                failed = true;
+                drumAudio.onended = null;
+                console.error('Unable to play drumroll:', error);
+                setTimeout(onEnd, 5000);
+            };
+            drumAudio.onended = onEnd;
+            drumAudio.onerror = () => onFailure(drumAudio.error);
+            drumAudio.play().catch(onFailure);
+            let v = setInterval(() => { if (drumAudio.paused) return clearInterval(v); drumAudio.volume = Math.min(1, drumAudio.volume + 0.022) }, 100);
+        }
+        function fanfare() {
+            let c = new (window.AudioContext || window.webkitAudioContext)(), t = c.currentTime;
+            let len = c.sampleRate * 2, buf = c.createBuffer(1, len, c.sampleRate), data = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+            let src = c.createBufferSource(), hp = c.createBiquadFilter(), cg = c.createGain();
+            src.buffer = buf; hp.type = 'highpass'; hp.frequency.value = 6000;
+            cg.gain.setValueAtTime(0.7, t); cg.gain.exponentialRampToValueAtTime(0.0001, t + 2);
+            src.connect(hp); hp.connect(cg); cg.connect(c.destination); src.start(t);
+            [[392, 0, .18], [392, .2, .18], [392, .4, .18], [523, .6, .5], [659, 1.15, 1.1]].forEach(([f, s, d]) => {
+                [1, 1.005].forEach(det => {
+                    let o = c.createOscillator(), lp = c.createBiquadFilter(), g = c.createGain();
+                    o.type = 'sawtooth'; o.frequency.value = f * det; lp.type = 'lowpass'; lp.frequency.value = 2400;
+                    g.gain.setValueAtTime(0.0001, t + s); g.gain.exponentialRampToValueAtTime(0.25, t + s + .04);
+                    g.gain.setValueAtTime(0.25, t + s + d - .08); g.gain.exponentialRampToValueAtTime(0.0001, t + s + d);
+                    o.connect(lp); lp.connect(g); g.connect(c.destination); o.start(t + s); o.stop(t + s + d);
+                });
+            });
+        }
+        function revealWinner() { let idx = Math.floor(Math.random() * names.length); let w = names.splice(idx, 1)[0]; let item = employeeItems.splice(idx, 1)[0]; item.classList.add('drawn'); item.append(' (winner)'); winner.textContent = w; winner.animate([{ opacity: 0, transform: 'scale(.9)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 400, easing: 'ease-out' }); burst(); if (stage === 0) p3.textContent = w; if (stage === 1) p2.textContent = w; if (stage === 2) { drumAudio.pause(); fanfare(); p1.textContent = w; balloons(); setTimeout(burst, 500); setTimeout(burst, 1200); } if (stage < 2) { mode = 'next'; draw.textContent = 'Next Draw ▶'; draw.disabled = false; } else { mode = 'done'; draw.style.display = 'none'; banner.classList.add('show'); } }
+        function nextDraw() { stage++; prize.textContent = titles[stage]; prize.classList.toggle('grand', stage === 2); winner.textContent = '?'; draw.textContent = '🎉 DRAW WINNER'; mode = 'draw'; }
+        function drawWinner() {
+            if (stage > 2) return; draw.disabled = true; let n = 0, fade = null;
+            const finish = () => { clearInterval(spin); if (fade) fade.cancel(); revealWinner(); };
+            let spin = setInterval(() => {
+                winner.textContent = names[Math.floor(Math.random() * names.length)]; n++;
+                if (stage === 2 && n === 15) {
+                    const fadeMs = Number.isFinite(drumAudio.duration) ? Math.max(0, (drumAudio.duration - drumAudio.currentTime) * 1000) : 3800;
+                    fade = winner.animate([{ opacity: 1 }, { opacity: 0 }], { duration: fadeMs, easing: 'ease-in', fill: 'forwards' });
+                } else if (stage !== 2 && n === 56) {
+                    fade = winner.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1500, easing: 'ease-in', fill: 'forwards' });
+                    fade.onfinish = finish;
+                }
+            }, 80);
+            if (stage === 2) drum(finish);
+        }
+        draw.onclick = () => mode === 'next' ? nextDraw() : drawWinner();
+    </script>
+</body>
+
+</html>
